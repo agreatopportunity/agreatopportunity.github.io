@@ -11,6 +11,8 @@ Static site for https://agreatopportunity.github.io/. Plain HTML, CSS and JavaSc
 | `about.html` | About, tools and hardware |
 | `tutorials.html` | List of guides |
 | `contact.html` | Email, GitHub and TRU network |
+| `local-voice-assistant.html` | Write-up: building a local voice assistant |
+| `tru-blockchain.html` | Write-up: inside TRU |
 | `training-loop.html` | Training loop tutorial, with the 3D gradient descent demo |
 | `linear-regression.html` | Linear regression tutorial |
 | `agents-guide.html` | AI agents guide |
