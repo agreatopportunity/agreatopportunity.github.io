@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents Guide 2027: Loops, Frameworks and Code | Burton Cummings</title>
+<meta name="description" content="A practical guide to AI agents for 2027: the loop inside every framework, which framework to pick, starter code, and how to deploy safely.">
+<meta name="author" content="Burton Cummings">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#e8edef">
+<link rel="canonical" href="https://agreatopportunity.github.io/agents-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agents Guide 2027: Loops, Frameworks and Code | Burton Cummings">
+<meta property="og:description" content="A practical guide to AI agents for 2027: the loop inside every framework, which framework to pick, starter code, and how to deploy safely.">
+<meta property="og:url" content="https://agreatopportunity.github.io/agents-guide.html">
+<meta property="og:image" content="https://agreatopportunity.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i),q=JSON.stringify;
+const T={web_search:['query','Search the web and return short results.'],run_python:['source','Run Python in a sandbox and return the output.'],query_database:['sql','Run a read-only SQL query.'],read_file:['path','Read a text file from the project folder.'],send_email:['draft','Queue an email for a person to approve.']};
+function build(){const n=$('b-name').value.trim()||'Assistant',r=$('b-role').value.trim()||'Help the user. Say so when you are not sure.',m=$('b-model').value.trim()||'your-model',f=$('b-fw').value,t=[...document.querySelectorAll('[name=tool]:checked')].map(e=>e.value);
+const d={openai:'@function_tool',lang:'@tool',crew:'@tool'}[f],defs=t.map(k=>`${d}\ndef ${k}(${T[k][0]}: str) -> str:\n    """${T[k][1]}"""\n    raise NotImplementedError("Connect ${k} here")\n`).join('\n'),L=`[${t.join(', ')}]`;let c;
+if(f==='openai')c=`from agents import Agent, Runner${t.length?', function_tool':''}\n\n${defs?defs+'\n':''}agent = Agent(\n    name=${q(n)},\n    instructions=${q(r)},\n    model=${q(m)},\n    tools=${L},\n)\n\nresult = Runner.run_sync(agent, "Your request here")\nprint(result.final_output)`;
+else if(f==='lang')c=`from langchain.agents import create_agent\n${t.length?'from langchain.tools import tool\n':''}\n${defs?defs+'\n':''}agent = create_agent(\n    model=${q(m)},\n    tools=${L},\n    system_prompt=${q(r)},\n)\n\nresult = agent.invoke({"messages": [{"role": "user", "content": "Your request here"}]})\nprint(result["messages"][-1].content)`;
+else c=`from crewai import Agent, Crew, Task\n${t.length?'from crewai.tools import tool\n':''}\n${defs?defs+'\n':''}agent = Agent(\n    role=${q(n)},\n    goal=${q(r)},\n    backstory="You are careful and concise.",\n    llm=${q(m)},\n    tools=${L},\n)\ntask = Task(\n    description="Your request here",\n    expected_output="A clear, complete answer",\n    agent=agent,\n)\n\nprint(Crew(agents=[agent], tasks=[task]).kickoff())`;$('b-out').textContent=c}
+$('builder-form').addEventListener('input',build);build();
+function calc(s){const k=s.match(/\d*\.?\d+|[-+*/()]/g)||[];let i=0;const e=()=>{let v=t();while(k[i]==='+'||k[i]==='-')v=k[i++]==='+'?v+t():v-t();return v},t=()=>{let v=u();while(k[i]==='*'||k[i]==='/')v=k[i++]==='*'?v*u():v/u();return v},u=()=>{if(k[i]==='-'){i++;return -u()}if(k[i]==='('){i++;const v=e();i++;return v}return parseFloat(k[i++])};const v=e();if(!isFinite(v)||i<k.length)throw 0;return +v.toFixed(6)}
+function plan(m){let x;if(x=m.match(/(\d*\.?\d+)\s*(?:%|percent)\s*of\s*(\d*\.?\d+)/i))return['calculator',`${x[1]} / 100 * ${x[2]}`];if(x=m.replace(/,/g,'').match(/[\d(][\d\s.+*/()-]*[+*/-][\d\s.+*/()-]*[\d)]/))return['calculator',x[0].trim()];if(/how many words|word count|count the words/i.test(m))return['word_count',m.includes(':')?m.slice(m.indexOf(':')+1).trim():m];if(/\b(date|today|day is it|time)\b/i.test(m))return['clock','now'];return null}
+const TL={calculator:a=>String(calc(a)),word_count:a=>String(a.split(/\s+/).filter(Boolean).length),clock:()=>new Date().toLocaleString()};
+$('loop-form').addEventListener('submit',e=>{e.preventDefault();const m=$('loop-in').value.trim();if(!m)return;const o=$('trace'),add=(a,b,c)=>{const l=document.createElement('li'),h=document.createElement('b'),s=document.createElement('span');h.textContent=a;s.textContent=b;if(c)l.className=c;l.append(h,s);o.append(l)};o.replaceChildren();add('User',m);const p=plan(m);if(!p){add('Decision','No tool fits this request.');add('Answer','I can do arithmetic, count words, or read the clock. Try one of those.','ans');return}add('Decision',`Use ${p[0]}`);add('Tool call',`${p[0]}(${q(p[1])})`);let r;try{r=TL[p[0]](p[1])}catch{r=null}add('Result',r??'Error: could not read that expression');add('Answer',r===null?'I couldn\u2019t work that out. Try writing it like 12 * (3 + 4).':{calculator:`That comes to ${r}.`,word_count:`${r} word${r==='1'?'':'s'}.`,clock:`It\u2019s ${r}.`}[p[0]],'ans')});
+document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{$('loop-in').value=b.textContent;$('loop-form').requestSubmit()})})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar glass">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 19 32 32 6 19Z" fill="#8fbab3"/><path d="M6 27.5 32 40.5 58 27.5V34L32 47 6 34Z" fill="#b8683c"/><path d="M6 42.5 32 55.5 58 42.5V46L32 59 6 46Z" fill="#141c22"/></svg>Burton Cummings</a>
+<button class="btn sm menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav aria-label="Main" style="display:contents"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="tutorials.html" aria-current=true>Guides</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a></li></ul></nav>
+</header>
+<main id="main" class="wrap">
+<div class="top"><h1>AI agents, without the mystery</h1><p class="lede">An agent is a model that can use tools in a loop. Once you&rsquo;ve seen that loop, every framework makes sense.</p><p class=by>Updated for 2027.</p></div><div class="guide"><nav class="toc" aria-label="On this page"><ol><li><a href="#basics">What an agent is</a></li><li><a href="#loop">The loop in code</a></li><li><a href="#demo">Watch it work</a></li><li><a href="#frameworks">Pick a framework</a></li><li><a href="#builder">Starter code</a></li><li><a href="#deploy">Ship it safely</a></li><li><a href="#resources">Resources</a></li></ol></nav><article class="art"><section id="basics"><h2>What an agent is</h2><p>A chatbot answers. An agent can also act: search, run code, read a file, update a record. It looks at the result and decides what to do next.</p><p>Four parts do the work:</p><ul><li><strong>Model.</strong> Decides the next step. It can be a cloud model or one running on your own GPU, as long as it handles tool calls well.</li><li><strong>Tools.</strong> Ordinary functions, each with a name and a description the model reads.</li><li><strong>Memory.</strong> The conversation so far, plus anything you save and look up later.</li><li><strong>Limits.</strong> Turn caps, permissions and approvals. These are your job, not the model&rsquo;s.</li></ul><p>Don&rsquo;t reach for an agent when the steps are always the same. A script is cheaper, faster and easier to debug.</p></section><section id="loop"><h2>The loop in code</h2><p>Here is a complete agent with no framework. It works with any server that speaks the OpenAI chat format, which includes most local ones.</p><figure class="code"><figcaption><span>agent_loop.py</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="c1"># Any OpenAI-compatible server works, including a local one.</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:11434/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"local"</span><span class="p">)</span>
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"your-model"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_weather</span><span class="p">(</span><span class="n">city</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Sunny in </span><span class="si">{</span><span class="n">city</span><span class="si">}</span><span class="s2">"</span>  <span class="c1"># call a real service here</span>
+
+<span class="n">TOOLS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"get_weather"</span><span class="p">:</span> <span class="n">get_weather</span><span class="p">}</span>
+<span class="n">SCHEMAS</span> <span class="o">=</span> <span class="p">[{</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span>
+    <span class="s2">"function"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"get_weather"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Get the current weather for a city"</span><span class="p">,</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
+            <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"city"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">}},</span>
+            <span class="s2">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"city"</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">}]</span>
+
+<span class="n">messages</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Do I need a coat in Oslo?"</span><span class="p">}]</span>
+
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>  <span class="c1"># always cap the number of turns</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span> <span class="n">tools</span><span class="o">=</span><span class="n">SCHEMAS</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span>
+    <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">:</span>  <span class="c1"># no tool requested, so this is the answer</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+        <span class="k">break</span>
+
+    <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="n">reply</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">TOOLS</span><span class="p">[</span><span class="n">call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">arguments</span><span class="p">))</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"tool_call_id"</span><span class="p">:</span> <span class="n">call</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">result</span><span class="p">})</span>
+</code></pre></figure><p>Frameworks add retries, tracing, saved state and multi-agent routing around this. The core stays the same.</p></section><section id="demo"><h2>Watch it work</h2><p>This demo runs a real loop with three real tools in your browser. There&rsquo;s no language model behind it: a few simple rules choose the tool, so you can see each step clearly.</p><div class="tool glass"><form id="loop-form"><div class="f"><label for="loop-in">Ask it something</label><div style="display:flex;gap:10px"><input type="text" id="loop-in" value="What is 18% of 2450?"><button class="btn dark" type="submit">Run</button></div></div></form><div class="btns" style="margin-top:0"><button class="btn sm" type="button" data-try>What is 18% of 2450?</button><button class="btn sm" type="button" data-try>How many words: ship it, measure it, improve it</button><button class="btn sm" type="button" data-try>What day is it?</button></div><ol class="trace" id="trace" aria-live="polite"></ol></div></section><section id="frameworks"><h2>Pick a framework</h2><p>Start with the model you plan to use and how much control you need.</p><div class="table glass" tabindex="0"><table><thead><tr><th>Framework</th><th>Languages</th><th>Good for</th></tr></thead><tbody><tr><td>LangGraph</td><td>Python, TypeScript</td><td>Long workflows where you need control over every step and saved state</td></tr><tr><td>OpenAI Agents SDK</td><td>Python, TypeScript</td><td>A light layer with tools, handoffs and guardrails</td></tr><tr><td>Claude Agent SDK</td><td>Python, TypeScript</td><td>Agents that read files, run commands and work like a coding agent</td></tr><tr><td>Google ADK</td><td>Python, TypeScript, Java, Go</td><td>Multi-agent systems on Google Cloud or Gemini</td></tr><tr><td>Microsoft Agent Framework</td><td>.NET, Python</td><td>.NET and Azure teams. It succeeds AutoGen and Semantic Kernel</td></tr><tr><td>CrewAI</td><td>Python</td><td>Role-based teams of agents that you can set up quickly</td></tr><tr><td>Pydantic AI</td><td>Python</td><td>Small, typed agents that can switch model providers</td></tr></tbody></table></div><p>If you followed an older guide built on AutoGen, look at Microsoft Agent Framework before starting anything new.</p><div class="tabs" role="tablist" aria-label="Framework examples"><button type="button" role="tab" id="t-oa" aria-controls="p-oa">OpenAI Agents SDK</button><button type="button" role="tab" id="t-cr" aria-controls="p-cr">CrewAI</button></div><div role="tabpanel" id="p-oa" aria-labelledby="t-oa"><figure class="code"><figcaption><span>One agent, one tool</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">Runner</span><span class="p">,</span> <span class="n">function_tool</span>
+
+<span class="nd">@function_tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">word_count</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Count the words in a piece of text."""</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Editor"</span><span class="p">,</span>
+    <span class="n">instructions</span><span class="o">=</span><span class="s2">"Tighten the user's text. Use word_count to check the length."</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"your-model"</span><span class="p">,</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">word_count</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">Runner</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="s2">"Shorten this to ten words: ..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">final_output</span><span class="p">)</span>
+</code></pre></figure></div><div role="tabpanel" id="p-cr" aria-labelledby="t-cr"><figure class="code"><figcaption><span>Two agents, two tasks</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">crewai</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">Crew</span><span class="p">,</span> <span class="n">Task</span>
+
+<span class="n">researcher</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">role</span><span class="o">=</span><span class="s2">"Researcher"</span><span class="p">,</span>
+    <span class="n">goal</span><span class="o">=</span><span class="s2">"Find accurate, well-sourced facts"</span><span class="p">,</span>
+    <span class="n">backstory</span><span class="o">=</span><span class="s2">"You check every claim against a primary source."</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">writer</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">role</span><span class="o">=</span><span class="s2">"Writer"</span><span class="p">,</span>
+    <span class="n">goal</span><span class="o">=</span><span class="s2">"Turn research into a clear brief"</span><span class="p">,</span>
+    <span class="n">backstory</span><span class="o">=</span><span class="s2">"You write short, plain sentences."</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">research</span> <span class="o">=</span> <span class="n">Task</span><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Research how small shops use local AI models"</span><span class="p">,</span>
+    <span class="n">expected_output</span><span class="o">=</span><span class="s2">"Ten bullet points, each with a source"</span><span class="p">,</span>
+    <span class="n">agent</span><span class="o">=</span><span class="n">researcher</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">brief</span> <span class="o">=</span> <span class="n">Task</span><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Write a one-page brief from the research"</span><span class="p">,</span>
+    <span class="n">expected_output</span><span class="o">=</span><span class="s2">"A brief of about 400 words"</span><span class="p">,</span>
+    <span class="n">agent</span><span class="o">=</span><span class="n">writer</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">crew</span> <span class="o">=</span> <span class="n">Crew</span><span class="p">(</span><span class="n">agents</span><span class="o">=</span><span class="p">[</span><span class="n">researcher</span><span class="p">,</span> <span class="n">writer</span><span class="p">],</span> <span class="n">tasks</span><span class="o">=</span><span class="p">[</span><span class="n">research</span><span class="p">,</span> <span class="n">brief</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">crew</span><span class="o">.</span><span class="n">kickoff</span><span class="p">())</span>
+</code></pre></figure></div></section><section id="builder"><h2>Starter code</h2><p>Fill this in and the code updates as you type. Each tool is a stub for you to connect. LangChain also needs the package for your model provider, such as <code>langchain-openai</code>.</p><form class="tool glass" id="builder-form" onsubmit="return false"><div class="two"><div><div class="f"><label for="b-name">Name</label><input type="text" id="b-name" value="Research Assistant"></div><div class="f"><label for="b-role">Instructions</label><textarea id="b-role">Answer questions using the tools. Cite the source for every claim.</textarea></div></div><div><div class="f"><label for="b-fw">Framework</label><select id="b-fw"><option value="openai">OpenAI Agents SDK</option><option value="lang">LangChain</option><option value="crew">CrewAI</option></select></div><div class="f"><label for="b-model">Model ID</label><input type="text" id="b-model" value="your-model"></div></div></div><fieldset style="border:0;padding:0;margin:6px 0 0"><legend style="font-weight:560;color:var(--ink);font-size:.95rem;margin-bottom:10px;padding:0">Tools</legend><div class="checks two"><label><input type="checkbox" name="tool" value="web_search" checked>Web search</label><label><input type="checkbox" name="tool" value="run_python" checked>Run Python</label><label><input type="checkbox" name="tool" value="query_database">Query a database</label><label><input type="checkbox" name="tool" value="read_file">Read files</label><label><input type="checkbox" name="tool" value="send_email">Send email</label></div></fieldset></form><figure class="code"><figcaption><span>Generated starter code</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code id="b-out"></code></pre></figure></section><section id="deploy"><h2>Ship it safely</h2><ol><li><strong>Test on your machine.</strong> Keep twenty real requests with known good answers and rerun them after every change.</li><li><strong>Limit what it can touch.</strong> Give read access first. Require a person to approve anything that sends, spends or deletes.</li><li><strong>Treat outside text as data.</strong> Web pages and emails can contain instructions aimed at your agent. Don&rsquo;t let them trigger tools on their own.</li><li><strong>Contain it.</strong> Run code tools in a container with no secrets and restricted network access.</li><li><strong>Watch it.</strong> Log every tool call, its cost and its result. Cap the turns and the spend.</li></ol><figure class="code"><figcaption><span>Run it in a container</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>my-agent<span class="w"> </span>.
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>--memory<span class="w"> </span>1g<span class="w"> </span>my-agent
+</code></pre></figure><p>For hosting, a small server is enough to start. A model with around 9B parameters, quantized, fits on a 12GB card and can handle simple tool use.</p></section><section id="resources"><h2>Resources</h2><ul><li><a href="https://docs.langchain.com" rel="noopener">LangChain and LangGraph docs</a></li><li><a href="https://openai.github.io/openai-agents-python/" rel="noopener">OpenAI Agents SDK docs</a></li><li><a href="https://docs.crewai.com" rel="noopener">CrewAI docs</a></li><li><a href="https://modelcontextprotocol.io" rel="noopener">Model Context Protocol</a>, a common way to connect tools to agents</li><li><a href="https://github.com/agreatopportunity/How-to-Create-and-Train-your-LLM" rel="noopener">How to Create and Train your LLM</a></li></ul></section></article></div>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2027 Burton Cummings</span><nav aria-label="Footer"><a href="projects.html">Projects</a><a href="tutorials.html">Guides</a><a href="contact.html">Contact</a><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a></nav></div></footer>
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Regression by Hand in PyTorch | Burton Cummings</title>
+<meta name="description" content="Learn linear regression, mean squared error and gradient descent by hand, with an interactive demo and PyTorch code.">
+<meta name="author" content="Burton Cummings">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#e8edef">
+<link rel="canonical" href="https://agreatopportunity.github.io/linear-regression.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linear Regression by Hand in PyTorch | Burton Cummings">
+<meta property="og:description" content="Learn linear regression, mean squared error and gradient descent by hand, with an interactive demo and PyTorch code.">
+<meta property="og:url" content="https://agreatopportunity.github.io/linear-regression.html">
+<meta property="og:image" content="https://agreatopportunity.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i),c=$('reg'),x=c.getContext('2d');let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const P=Array.from({length:50},()=>{const a=(rnd()-.5)*4;return[a,2*a-1+(rnd()-.5)*.9]});let w=0,b=0,id=0,W,H;
+const X=a=>(a+3)*W/6,Y=a=>H-(a+6)*H/12,F='12px Archivo, sans-serif';
+function draw(){const r=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);x.font=F;x.lineWidth=1;x.strokeStyle='rgba(24,42,52,.12)';x.fillStyle='#5a6872';for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(X(i),0);x.lineTo(X(i),H);x.stroke();if(i)x.fillText(i,X(i)+5,H-8)}for(let i=-4;i<=4;i+=2){x.beginPath();x.moveTo(0,Y(i));x.lineTo(W,Y(i));x.stroke();if(i)x.fillText(i,8,Y(i)-5)}
+let L=0;x.strokeStyle='rgba(154,75,34,.4)';P.forEach(p=>{const e=w*p[0]+b;L+=(e-p[1])**2;x.beginPath();x.moveTo(X(p[0]),Y(p[1]));x.lineTo(X(p[0]),Y(e));x.stroke()});x.fillStyle='#2d6a62';P.forEach(p=>{x.beginPath();x.arc(X(p[0]),Y(p[1]),4,0,7);x.fill()});x.strokeStyle='#9a4b22';x.lineWidth=3;x.beginPath();x.moveTo(X(-3),Y(-3*w+b));x.lineTo(X(3),Y(3*w+b));x.stroke();
+$('r-w').textContent=w.toFixed(2);$('r-b').textContent=b.toFixed(2);$('r-l').textContent=(L/P.length).toFixed(3);$('ws').value=w;$('bs').value=b}
+const stop=()=>{clearInterval(id);id=0;$('go').textContent='Run gradient descent'};
+$('ws').oninput=e=>{stop();w=+e.target.value;draw()};$('bs').oninput=e=>{stop();b=+e.target.value;draw()};$('rs').onclick=()=>{stop();w=b=0;draw()};
+$('go').onclick=()=>{if(id)return stop();$('go').textContent='Pause';let n=0;id=setInterval(()=>{let gw=0,gb=0;P.forEach(p=>{const e=w*p[0]+b-p[1];gw+=2*e*p[0]/P.length;gb+=2*e/P.length});w-=.05*gw;b-=.05*gb;draw();if(++n>=110)stop()},40)};
+new ResizeObserver(draw).observe(c);document.fonts&&document.fonts.ready.then(draw)})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar glass">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 19 32 32 6 19Z" fill="#8fbab3"/><path d="M6 27.5 32 40.5 58 27.5V34L32 47 6 34Z" fill="#b8683c"/><path d="M6 42.5 32 55.5 58 42.5V46L32 59 6 46Z" fill="#141c22"/></svg>Burton Cummings</a>
+<button class="btn sm menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav aria-label="Main" style="display:contents"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="tutorials.html" aria-current=true>Guides</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a></li></ul></nav>
+</header>
+<main id="main" class="wrap">
+<div class="top"><h1>Linear regression, by hand</h1><p class="lede">Lesson two of the training loop series. Fit a line to data, compute the gradients yourself, then let PyTorch do it.</p></div><div class="guide"><nav class="toc" aria-label="On this page"><ol><li><a href="#eli5">The idea</a></li><li><a href="#demo">Try it</a></li><li><a href="#math">The math</a></li><li><a href="#code">The code</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#takeaways">Takeaways</a></li></ol></nav><article class="art"><section id="eli5"><h2>The idea</h2><p>Say you want to guess a child&rsquo;s height from their age. Plot ages and heights on graph paper and the dots roughly follow a line. Draw the best line you can, and you can read off a height for any age in that range.</p><p>Linear regression is a method for finding that line. It picks the slope and intercept that make the average squared miss as small as possible.</p></section><section id="demo"><h2>Try it</h2><p>Move the sliders to fit the line yourself. The thin vertical lines are the errors. Then let gradient descent do it.</p><div class="tool glass"><canvas id="reg" style="width:100%;height:clamp(280px,42vw,400px);display:block;margin-bottom:18px" role="img" aria-label="Scatter plot of 50 points with an adjustable line"></canvas><div class="two"><div class="f"><label for="ws">Weight (slope)</label><input type="range" id="ws" min="-5" max="5" step="0.01" value="0"></div><div class="f"><label for="bs">Bias (intercept)</label><input type="range" id="bs" min="-5" max="5" step="0.01" value="0"></div></div><dl class="read" style="grid-template-columns:repeat(3,1fr)"><div><dt>Weight</dt><dd id="r-w"></dd></div><div><dt>Bias</dt><dd id="r-b"></dd></div><div><dt>Loss (MSE)</dt><dd id="r-l"></dd></div></dl><div class="btns"><button class="btn dark sm" id="go" type="button">Run gradient descent</button><button class="btn sm" id="rs" type="button">Reset</button></div></div></section><section id="math"><h2>The math</h2><h3>The model</h3><div class="eq glass">y&#770;&#7522; = w&middot;x&#7522; + b</div><p><code>w</code> is the slope, <code>b</code> is where the line crosses the y-axis, and <code>y&#770;&#7522;</code> is the prediction for point <code>i</code>.</p><h3>The loss</h3><div class="eq glass">MSE = (1/N) &Sigma;&#7522; (y&#770;&#7522; &minus; y&#7522;)&sup2;</div><p>Average the squared misses. One big miss costs more than several small ones, so outliers pull hard on the line.</p><h3>The update</h3><div class="eq glass">w &larr; w &minus; &eta; &middot; (2/N) &Sigma;&#7522; (y&#770;&#7522; &minus; y&#7522;)&middot;x&#7522;
+b &larr; b &minus; &eta; &middot; (2/N) &Sigma;&#7522; (y&#770;&#7522; &minus; y&#7522;)</div><p><code>&eta;</code> is the learning rate. The rest of each line is the gradient: the direction in which loss rises fastest, so we step the other way.</p><p>A computer can solve linear regression in one go with the normal equation. We use gradient descent because it also works on neural networks, where no such formula exists.</p></section><section id="code"><h2>The code</h2><p>Run these three steps in order.</p><figure class="code"><figcaption><span>Step 1: make the data</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Make reproducible</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">true_w</span> <span class="o">=</span> <span class="mf">2.0</span>    <span class="c1"># True slope</span>
+<span class="n">true_b</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>   <span class="c1"># True intercept</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">100</span>  <span class="c1"># Number of data points</span>
+
+<span class="c1"># x: Uniformly spaced between -1 and 1</span>
+<span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Shape (N, 1)</span>
+<span class="c1"># y: Linear relation plus some noise</span>
+<span class="n">y</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">true_w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">true_b</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">y</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Data'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Fake Linear Data'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></figure><figure class="code"><figcaption><span>Step 2: train with hand-written gradients</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="c1"># Initialize parameters (weights and bias) randomly</span>
+<span class="n">w</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">b</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">learning_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="n">num_epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span>
+
+<span class="n">losses</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_epochs</span><span class="p">):</span>
+    <span class="c1"># 1. Forward pass: compute predictions</span>
+    <span class="n">y_pred</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span>
+
+    <span class="c1"># 2. Compute loss (mean squared error)</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="p">((</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">losses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+
+    <span class="c1"># 3. Compute gradients (dL/dw and dL/db) using math above</span>
+    <span class="n">grad_w</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+    <span class="n">grad_b</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span>
+
+    <span class="c1"># 4. Update parameters manually</span>
+    <span class="n">w</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_w</span>
+    <span class="n">b</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_b</span>
+
+    <span class="c1"># Print progress</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">epoch</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">epoch</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">epoch</span><span class="o">+</span><span class="mi">1</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">: loss = </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, w = </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">b</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Learned parameters: w = </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">b</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"True parameters:    w = </span><span class="si">{</span><span class="n">true_w</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">true_b</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></figure><figure class="code"><figcaption><span>Step 3: plot the fit and the loss</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="c1"># Plot data and learned regression line</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">y</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Data'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Learned Line'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Linear Regression Fit (PyTorch)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Plot loss curve</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">losses</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Epoch'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'MSE Loss'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Loss During Training'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></figure></section><section id="exercises"><h2>Exercises</h2><h3>Change the learning rate</h3><p>Try <code>1.0</code>, then <code>0.01</code>. What happens to the final loss, and why?</p><details class="glass"><summary>Show solution</summary><div class="in"><p>At 1.0 the bias overshoots by the full distance on every step, so it bounces from side to side and never settles. Go higher and the loss explodes.</p><p>At 0.01 the loss falls steadily but slowly, and 50 epochs isn&rsquo;t enough. Try 500 or more.</p></div></details><h3>Add a second feature</h3><p>Generate data from <code>y = w&#8321;x&#8321; + w&#8322;x&#8322; + b</code> and fit both weights.</p><details class="glass"><summary>Show solution</summary><div class="in"><figure class="code"><figcaption><span>Solution</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="c1"># Generate data with two features</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">true_w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">])</span>  <span class="c1"># True weights</span>
+<span class="n">true_b</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="n">X</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># random values in [-1, 1]</span>
+<span class="n">y</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">true_w</span> <span class="o">+</span> <span class="n">true_b</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+
+<span class="c1"># Initialize weights</span>
+<span class="n">w</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">b</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+    <span class="n">y_pred</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">w</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="n">grad_w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">X</span> <span class="o">*</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">grad_b</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+    <span class="n">w</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_w</span>
+    <span class="n">b</span> <span class="o">-=</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">grad_b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Learned w: </span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"True w:    </span><span class="si">{</span><span class="n">true_w</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></figure></div></details><h3>Use autograd</h3><p>Rewrite the loop so PyTorch computes the gradients.</p><details class="glass"><summary>Show solution</summary><div class="in"><figure class="code"><figcaption><span>Solution</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code><span class="c1"># Parameters: set requires_grad=True</span>
+<span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># ← Important!</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># ← Important!</span>
+
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">([</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">y_pred</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>  <span class="c1"># PyTorch computes gradients automatically!</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>  <span class="c1"># Updates w and b using their gradients</span>
+    
+<span class="c1"># Key difference: requires_grad=True enables autograd</span>
+<span class="c1"># loss.backward() computes all gradients automatically</span>
+<span class="c1"># No need to manually calculate grad_w and grad_b!</span>
+</code></pre></figure></div></details></section><section id="takeaways"><h2>Takeaways</h2><ul><li>Linear regression is the smallest complete example of training a model.</li><li>Mean squared error turns &ldquo;how wrong are we?&rdquo; into one number you can lower.</li><li>Gradient descent works here and in deep networks.</li><li>PyTorch can compute gradients for you, but doing it once by hand shows what it&rsquo;s doing.</li></ul><div class="next glass"><a href="training-loop.html">Previous: the training loop</a><a href="https://github.com/agreatopportunity/How-to-Create-and-Train-your-LLM" rel="noopener">Next: train a language model</a></div></section></article></div>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2027 Burton Cummings</span><nav aria-label="Footer"><a href="projects.html">Projects</a><a href="tutorials.html">Guides</a><a href="contact.html">Contact</a><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a></nav></div></footer>
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>
