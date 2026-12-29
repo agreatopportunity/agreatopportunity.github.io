@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burton Cummings: Training a Language Model from Scratch on a Consumer GPU</title>
+<meta name="description" content="Burton Cummings explains how his LLM Factory project prepares data, trains a language model on a consumer GPU, fine-tunes it for chat and exports it to run locally.">
+<meta name="author" content="Burton Cummings">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#e8edef">
+<link rel="canonical" href="https://agreatopportunity.github.io/train-language-model.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Burton Cummings: Training a Language Model from Scratch on a Consumer GPU">
+<meta property="og:description" content="Burton Cummings explains how his LLM Factory project prepares data, trains a language model on a consumer GPU, fine-tunes it for chat and exports it to run locally.">
+<meta property="og:url" content="https://agreatopportunity.github.io/train-language-model.html">
+<meta property="og:image" content="https://agreatopportunity.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Burton Cummings: Training a Language Model from Scratch on a Consumer GPU", "description": "Burton Cummings explains how his LLM Factory project prepares data, trains a language model on a consumer GPU, fine-tunes it for chat and exports it to run locally.", "url": "https://agreatopportunity.github.io/train-language-model.html", "datePublished": "2026-12-29", "image": "https://agreatopportunity.github.io/assets/og.jpg", "author": {"@type": "Person", "name": "Burton Cummings", "url": "https://agreatopportunity.github.io/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar glass">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 19 32 32 6 19Z" fill="#8fbab3"/><path d="M6 27.5 32 40.5 58 27.5V34L32 47 6 34Z" fill="#b8683c"/><path d="M6 42.5 32 55.5 58 42.5V46L32 59 6 46Z" fill="#141c22"/></svg>Burton Cummings</a>
+<button class="btn sm menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav aria-label="Main" style="display:contents"><ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="tutorials.html" aria-current=true>Guides</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/burton-cummings-b54710143" rel="noopener">LinkedIn</a></li></ul></nav>
+</header>
+<main class="wrap" id="main"><div class="top"><h1>Burton Cummings: Training a Language Model from Scratch on a Consumer GPU</h1><p class="lede">From preparing data to exporting a model that runs on your own computer, and where fine-tuning can go wrong along the way.</p><p class="by">By Burton Cummings, December 29, 2026</p></div><div class="guide"><nav aria-label="On this page" class="toc"><ol><li><a href="#start">Start with a small model</a></li><li><a href="#size">Choosing a size that fits</a></li><li><a href="#chat">Turning a base model into a chat model</a></li><li><a href="#export">Exporting the model to run locally</a></li><li><a href="#next">The source and related guides</a></li></ol></nav><article class="art"><section id="start"><h2>Start with a small model</h2><p>I'm Burton Cummings, an AI engineer and blockchain developer. I trained language models from scratch to understand them properly, and I put the whole process into LLM Factory, my public project on GitHub.</p>
+<p>The project includes a GPT-2 style model and a modern model based on LLaMA, with rotary position embeddings, SwiGLU, RMSNorm and grouped-query attention. Both are written in PyTorch. The architecture draws on LLaMA, Mistral and GPT-2, and the training techniques draw on Andrej Karpathy's nanoGPT.</p>
+<p>Before starting a run that takes days, train the smallest model for a few minutes on Shakespeare. This checks that data preparation, training and generation all work together.</p>
+<figure class="code"><figcaption><span>Shell</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code>python3 prepare_data.py --dataset shakespeare --data_dir data/shakespeare
+python3 train_llama3.py --model_type tiny --data_dir data/shakespeare --max_iters 500
+python3 generate_llama3.py --checkpoint checkpoints/latest.pt --prompt &quot;To be or not to be&quot;</code></pre></figure></section><section id="size"><h2>Choosing a size that fits</h2><p>The project has several model sizes. A 124 million parameter base model needs about 6GB of graphics memory during training. The 240 million parameter model needs about 10GB, and its training setup is optimized for an RTX 4060 Ti with 16GB.</p>
+<div class="table glass" tabindex="0"><table><thead><tr><th>Model</th><th>Parameters</th><th>Training memory</th></tr></thead><tbody>
+<tr><td>Tiny</td><td>15 million</td><td>About 2GB</td></tr>
+<tr><td>Small</td><td>45 million</td><td>About 4GB</td></tr>
+<tr><td>Base</td><td>124 million</td><td>About 6GB</td></tr>
+<tr><td>Large</td><td>240 million</td><td>About 10GB</td></tr>
+</tbody></table></div>
+<p>For the longer run, the project uses FineWeb-Edu. The 240 million parameter setup uses 60 shards, about 4.8 billion tokens, and the README estimates about three days of training. If the GPU runs out of memory, reduce the batch size and accumulate gradients over more steps.</p></section><section id="chat"><h2>Turning a base model into a chat model</h2><p>Pre-training teaches the model to continue text. A second stage, instruction tuning, teaches it to answer like an assistant. LLM Factory uses Capybara for this stage, a dataset of about 16,000 examples that teaches a concise style.</p>
+<p>This second stage can undo good pre-training. The project's notes describe a base model that finished pre-training successfully. Chat tuning ran for 600 steps but began overfitting at step 200, and further tuning on a math dataset made the model repeat itself and hallucinate.</p>
+<p>The fix is to enable early stopping, use a lower learning rate for fine-tuning (2e-5 instead of 3e-4), and keep the best checkpoint rather than the last one. If the generated text repeats, or the model starts writing both sides of a conversation, those are signs that fine-tuning went too far.</p>
+<figure class="code"><figcaption><span>Shell</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0"><code>python3 prepare_instruct.py --dataset capybara --data_dir data/capybara
+python3 train_llama3.py --finetune --checkpoint checkpoints/final.pt --data_dir data/capybara --early_stop --patience 5
+python3 run_eval.py --checkpoint checkpoints/best.pt --all</code></pre></figure></section><section id="export"><h2>Exporting the model to run locally</h2><p>Exporting is another place where a model can lose something without an obvious error. The modern architecture in this project uses query-key normalization. The standard Hugging Face export drops the 32 tensors used for that normalization, so the project also has an export script that writes safetensors directly and keeps all 179 tensors.</p>
+<p>From there, <code>llama.cpp</code> converts the exported model to GGUF, a format that runs with Ollama or LM Studio. An optional final step quantizes the model to Q8_0 for faster inference.</p>
+<p>Before exporting, confirm which checkpoint holds your fine-tuned model, and use the best one saved during that run.</p></section><section id="next"><h2>The source and related guides</h2><p>The full setup, evaluation and troubleshooting notes are in <a href="https://github.com/agreatopportunity/How-to-Create-and-Train-your-LLM" rel="noopener">LLM Factory on GitHub</a>. For a smaller introduction to the same ideas, see <a href="training-loop.html">Master the Training Loop</a>. A trained model is only one part of an application; my write-up on <a href="local-voice-assistant.html">building a local voice assistant</a> shows how a language model fits together with speech recognition and speech synthesis.</p>
+<div class="next glass"><a href="https://github.com/agreatopportunity/How-to-Create-and-Train-your-LLM" rel="noopener">LLM Factory source</a><a href="about.html">About Burton Cummings</a><a href="projects.html">All projects</a></div></section></article></div></main>
+<footer class="foot"><div class="wrap"><span>&copy; 2027 Burton Cummings</span><nav aria-label="Footer"><a href="projects.html">Projects</a><a href="tutorials.html">Guides</a><a href="contact.html">Contact</a><a href="https://github.com/agreatopportunity" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/burton-cummings-b54710143" rel="noopener">LinkedIn</a></nav></div></footer>
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>
