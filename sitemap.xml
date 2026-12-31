@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agreatopportunity.github.io/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://agreatopportunity.github.io/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/about.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://agreatopportunity.github.io/projects.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://agreatopportunity.github.io/tutorials.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://agreatopportunity.github.io/projects.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://agreatopportunity.github.io/tutorials.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/contact.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/training-loop.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/linear-regression.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -19,4 +19,5 @@
   <url><loc>https://agreatopportunity.github.io/nemotron-lyceum-layers.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/nemotron-observatory.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://agreatopportunity.github.io/nemotron-second-brain.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://agreatopportunity.github.io/comfyui-musetalk-ai-avatars.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
