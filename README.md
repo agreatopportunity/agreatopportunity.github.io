@@ -1,40 +1,30 @@
-# Burton Cummings website
+# Inside TRU · Portfolio update
 
-Static site for https://agreatopportunity.github.io/. Plain HTML, CSS and JavaScript, with no build step and no outside requests for fonts or scripts.
+This package updates the existing agreatopportunity.github.io site. It preserves the homepage and sitemap supplied with the January 1, 2027 publication update. Nothing has been published automatically.
 
-## Pages
+## Choose the files to upload
 
-| File | Page |
-| --- | --- |
-| `index.html` | Home, with the interactive 3D stack |
-| `projects.html` | Forge suite, open-source AI, blockchain, web and tools |
-| `about.html` | About, tools and hardware |
-| `tutorials.html` | List of guides |
-| `contact.html` | Email, GitHub and TRU network |
-| `local-voice-assistant.html` | Write-up: building a local voice assistant |
-| `tru-blockchain.html` | Write-up: inside TRU |
-| `training-loop.html` | Training loop tutorial, with the 3D gradient descent demo |
-| `linear-regression.html` | Linear regression tutorial |
-| `agents-guide.html` | AI agents guide |
-| `n8n-ai-automation.html` | n8n automation guide |
-| `leadership.html` | The Excellence Mindset |
-| `burtronimus-ai.html` | BuRtRoNiMuS A.i interface preview |
-| `404.html` | Page not found |
+- **Already installed the January 1 homepage and sitemap?** Replace only `tru-blockchain.html`. Its styles, fonts, screenshots, diagram and interactive examples are embedded. Keep the existing filename so bookmarks and incoming links still work.
+- **Applying both updates together?** Also upload `index.html` and `sitemap.xml`. The homepage includes YouTube, Hashnode and Substack in the footer and Person metadata. The sitemap retains the 21 URLs in the supplied update.
+- **Made other changes since January 1?** Check the GitHub diff before committing. Preserve any newer links, articles or sitemap entries.
 
-## Where to change things
+## Publish on GitHub Pages
 
-- Colors, type and spacing: the variables at the top of `assets/site.css`
-- Project status: search for `Running` or `In development` in `index.html` and `projects.html`
-- 3D scenes: `assets/stack.js` (home) and `assets/loss.js` (training loop). These are minified builds that include three.js.
-- Licenses for three.js and the fonts: `assets/licenses.txt`
+1. Unzip the package. Open the existing `agreatopportunity.github.io` repository on GitHub and select the branch used for Pages.
+2. In the repository root choose **Add file → Upload files**. Drag in the individual files selected above. Leave this README out of the upload. Keep the other pages, assets and any custom domain settings.
+3. Review the filenames and commit the update. If your site uses a pull request, merge it into the publishing branch. Check the Pages deployment under Actions.
+4. Visit the [homepage](https://agreatopportunity.github.io/) and the [TRU article](https://agreatopportunity.github.io/tru-blockchain.html). Refresh with the cache bypassed if the old page appears. If you need to roll back, revert the update commit.
 
-## Publish
+## Check the published page
 
-1. Open the `agreatopportunity.github.io` repository on GitHub.
-2. Choose **Add file**, then **Upload files**.
-3. Drag in everything in this folder, including `assets`, and commit.
-4. Wait a few minutes, then reload the site.
+- Test both YouTube links and the homepage publication links.
+- Open Contents on a phone. Search for AXONA, jump to the section and enlarge the metadata screenshot. Try the reading mode switch.
+- In Linked blocks, change the middle record and check which links fail. In Smart contracts, try the failed final check and confirm the write is discarded. In Instruction reference, filter by 0xF2.
+- Use HTTPS and enable JavaScript for the interactive features. The examples run locally. The node commands are separate instructions for readers who have installed TRU Core.
+- The article can be opened directly for review. Portfolio links expect the other files in the existing website.
 
-Safe to delete from the old version: `assets/site-chrome.css`, `assets/pages.css`, `assets/icon-16.png`, `assets/icon-32.png` and `assets/icon-48.png`.
+## Refresh Google Search Console
 
-The training loop tutorial keeps its original credit to Ryan X Charles.
+1. Confirm the [sitemap](https://agreatopportunity.github.io/sitemap.xml) opens and includes the TRU article URL.
+2. In [Google Search Console](https://search.google.com/search-console), choose the verified site property, open **Sitemaps** and submit the sitemap URL again. If the property prefix is already filled in, enter only `sitemap.xml`.
+3. Under **URL inspection**, inspect the published TRU URL and use **Test live URL**. If the page is accessible, use **Request indexing** as quota allows. Repeat for the homepage if it changed. Google decides when to recrawl and index each page.
