@@ -1,302 +1,168 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Burton Cummings - AI Engineer, Blockchain Developer, Entrepreneur" />
-</p>
-
-<!-- Profile Badges -->
-<p align="center">
-  <a href="https://github.com/agreatopportunity?tab=followers">
-    <img src="https://img.shields.io/github/followers/agreatopportunity?label=Followers&style=for-the-badge&color=C2410C&labelColor=161F2C" alt="GitHub Followers">
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=agreatopportunity&label=Profile%20Views&color=0E7490&style=for-the-badge" alt="Profile Views" />
-  <img src="https://img.shields.io/badge/Focus-Self--Hosted%20AI%20%26%20Blockchain-0E7490?style=for-the-badge&labelColor=161F2C" alt="Focus: Self-Hosted AI and Blockchain">
+  <img src="assets/readme-hero.svg" width="100%" alt="Burton Cummings, AI Engineer and Blockchain Developer. Welcome to the portfolio behind agreatopportunity.github.io." />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Location-Network%20Effect%20🏔️-0E7490?style=flat-square&labelColor=161F2C" alt="Location: Network Effect" />
-  <img src="https://img.shields.io/badge/Philosophy-KAIZEN%20改善-0E7490?style=flat-square&labelColor=161F2C" alt="Philosophy: KAIZEN" />
-  <img src="https://img.shields.io/badge/Crypto%20Since-2016-0E7490?style=flat-square&labelColor=161F2C" alt="Crypto since 2016" />
+  <a href="https://agreatopportunity.github.io/"><img src="https://img.shields.io/badge/Visit%20the%20Site-FF7A1A?style=for-the-badge&labelColor=161F2C" alt="Visit the site" /></a>
+  <a href="https://www.youtube.com/@Burton_Cummings"><img src="https://img.shields.io/badge/YouTube-161F2C?style=for-the-badge&logo=youtube&logoColor=FF7A1A" alt="Burton Cummings on YouTube" /></a>
+  <a href="https://live-voice-vision-ai-share.hashnode.dev/"><img src="https://img.shields.io/badge/Hashnode-161F2C?style=for-the-badge&logo=hashnode&logoColor=22D3EE" alt="Burton Cummings on Hashnode" /></a>
+  <a href="https://burtronimus.substack.com/"><img src="https://img.shields.io/badge/Substack-161F2C?style=for-the-badge&logo=substack&logoColor=FF7A1A" alt="Burton Cummings on Substack" /></a>
+  <a href="https://github.com/agreatopportunity"><img src="https://img.shields.io/badge/GitHub%20Profile-161F2C?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Burton Cummings on GitHub" /></a>
 </p>
 
-<h3><img src="./assets/h-about.svg" width="100%" alt="About Me" /></h3>
+# Welcome to the workshop
 
-> *"The best way to get everything in life you want is to help enough others get what they want!"*
+Hey, glad you stopped by! 👋
 
-I build AI systems that run on hardware I own: voice assistants, multi-agent systems, and full business apps, all powered by local models. I also build TRU, a blockchain written from scratch in C++. 
+This repository is the source code for **[agreatopportunity.github.io](https://agreatopportunity.github.io/)**, the portfolio of **Burton Cummings**, an AI engineer and blockchain developer. Burton builds self-hosted AI that runs on hardware he owns: voice assistants, agents, memory and business apps, all powered by local models. He also builds **TRU**, a blockchain written from scratch in C++.
 
-**Burton Cummings** · [Portfolio](https://agreatopportunity.github.io/)
+Every page of the site lives here as a single HTML file, with its styles, pictures and interactive demos built right in. To make it easy to explore, the tour below is organized into **seven chapters**. Each one tells you what the pages are about and why you might want to open them. Jump in anywhere.
 
-```python
-class BuRtRoNiMu$:
-    def __init__(self):
-        self.name = "Burton Cummings"
-        self.role = "AI Engineer & Blockchain Developer"
-        self.location = "Network Effect 🏔️"
-        self.philosophy = "KAIZEN - Continuous Improvement"
-        self.learning_style = "Self-Taught Computer Scientist"
-
-    def ai_projects(self):
-        return {
-            "🧠 NEMOTRON": "My self-hosted AI harness: LLM, voice, vision, memory",
-            "⚙️ ForgeCore": "Shared infrastructure layer for the Forge apps",
-            "🐝 AgentForge": "17 agents working across three local LLMs",
-            "🎙️ LiveForge": "Real-time voice and vision assistant",
-            "📞 CallForge": "AI that makes and answers phone calls",
-            "🎬 PresentForge": "Live presentations with AI narration",
-            "🏠 EstateForge": "AI real estate platform",
-        }
-
-    def blockchain_projects(self):
-        return {
-            "🔗 TRU": "UTXO chain + smart contracts + AI oracles, in C++",
-            "🛡️ Quantum Vaults": "Post-quantum cryptography for BSV",
-        }
-
-    def life_motto(self):
-        return "When one teaches, two learn 📚"
-```
-
-<h3><img src="./assets/h-forge.svg" width="100%" alt="The Forge Suite" /></h3>
-
-A family of self-hosted AI apps. Each one is designed to work on its own and with any model: local, ChatGPT, Claude, or Grok.
-
-<p align="center">
-  <img src="./assets/forge-stack.svg" width="100%" alt="LiveForge, PresentForge and EstateForge run on the NEMOTRON harness. AgentForge runs on ForgeCore, which runs on NEMOTRON. NEMOTRON runs local LLMs, speech and vision on my own GPUs." />
-</p>
-
-| Project | What it does | Status |
+| | Chapter | What's inside |
 |---|---|---|
-| 🧠 **NEMOTRON** | My personal AI harness: local LLMs, speech in and out, RAG, long-term memory, and its own eval suite. *(My own project, not NVIDIA's model family.)* | ![Running](https://img.shields.io/badge/Running-0E7490?style=flat-square) |
-| ⚙️ **ForgeCore** | The shared infrastructure layer underneath the Forge apps | ![Running, early](https://img.shields.io/badge/Running%2C%20early-0E7490?style=flat-square) |
-| 🐝 **AgentForge** | A hive of 17 agents that splits jobs between a 35B, a 9B, and a 4B model | ![Running, early](https://img.shields.io/badge/Running%2C%20early-0E7490?style=flat-square) |
-| 🎙️ **LiveForge** | Real-time voice and vision assistant | ![In development](https://img.shields.io/badge/In%20development-B45309?style=flat-square) |
-| 📞 **CallForge** | Answers calls, takes messages, and makes calls on instruction. It works in a browser, on loudspeaker, or through Twilio and SIP | ![In development](https://img.shields.io/badge/In%20development-B45309?style=flat-square) |
-| 🎬 **PresentForge** | Live presentations with audience tools, CRM, reporting, and AI-narrated timelines | ![Running](https://img.shields.io/badge/Running-0E7490?style=flat-square) |
-| 🏠 **EstateForge** | White-label AI platform for wholesalers, agents, and investors | ![Running](https://img.shields.io/badge/Running-0E7490?style=flat-square) |
+| 🚪 | [Chapter 01 · Start Here](#chapter-01--start-here) | The front door: home, about, projects, guides and contact |
+| 🧠 | [Chapter 02 · Learning AI from the Ground Up](#chapter-02--learning-ai-from-the-ground-up) | Linear regression, the training loop, and a language model from scratch |
+| 🏠 | [Chapter 03 · Self-Hosted AI: Inside NEMOTRON](#chapter-03--self-hosted-ai-inside-nemotron) | A personal AI harness, its memory, its guardrails, and how it is watched |
+| 🎙️ | [Chapter 04 · Voice, Vision and Avatars](#chapter-04--voice-vision-and-avatars) | Assistants you can talk to and show things to, a phone assistant, security cameras, and talking faces |
+| 🐝 | [Chapter 05 · Agents and Automation](#chapter-05--agents-and-automation) | How AI agents work, workflows that keep a person in control, and one control station for your AI servers |
+| 🔗 | [Chapter 06 · TRU Blockchain](#chapter-06--tru-blockchain) | A blockchain written from scratch in C++, opened up piece by piece |
+| 🌟 | [Chapter 07 · Mindset and Leadership](#chapter-07--mindset-and-leadership) | Stories on toughness, focus and leading by serving |
 
-<sub>These are private builds for now. Want a demo or a custom version for your business? Reach out below.</sub>
-
-<h3><img src="./assets/h-projects.svg" width="100%" alt="More Projects" /></h3>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<img src="./assets/p-llm.svg" width="100%" alt="" />
-
-#### 🧠 [Personal-Mini-LLM](https://github.com/agreatopportunity/How-to-Create-and-Train-your-LLM)
-**Training LLMs from Scratch**
-
-240M → 400M parameter LLaMA-3 architecture with custom QK-Norm. Proving you can train real AI on consumer GPUs!
-
-![PyTorch](https://img.shields.io/badge/-PyTorch-161F2C?style=flat-square&logo=pytorch&logoColor=FF7A1A)
-![CUDA](https://img.shields.io/badge/-CUDA-161F2C?style=flat-square&logo=nvidia&logoColor=FF7A1A)
-![Transformers](https://img.shields.io/badge/-Transformers-161F2C?style=flat-square)
-
-</td>
-<td width="50%" valign="top">
-
-<img src="./assets/p-sovra.svg" width="100%" alt="" />
-
-#### 🎙️ [SOVRA AI](https://github.com/agreatopportunity/SOVRA_AI_COGNITIVE_ARCHITECTURE)
-**Cognitive Voice Assistant**
-
-7-layer cognitive architecture for X Spaces integration. Real-time voice AI with deep understanding.
-
-![Python](https://img.shields.io/badge/-Python-161F2C?style=flat-square&logo=python&logoColor=FF7A1A)
-![Voice AI](https://img.shields.io/badge/-Voice%20AI-161F2C?style=flat-square)
-![NLP](https://img.shields.io/badge/-NLP-161F2C?style=flat-square)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<img src="./assets/p-tru.svg" width="100%" alt="" />
-
-#### 🔗 [TRU Blockchain](https://github.com/TokenizedRealUtility/TRU-Core)
-**Tokenized Real Utility**
-
-A live blockchain built from scratch, with a fair launch: no premine, no presale, no token sale.
-- UTXO model with multi-token support
-- Smart contracts with custom opcodes
-- Native AI oracle integration
-
-![C++](https://img.shields.io/badge/-C++-161F2C?style=flat-square&logo=cplusplus&logoColor=FF7A1A)
-![OpenCL](https://img.shields.io/badge/-OpenCL-161F2C?style=flat-square)
-![Blockchain](https://img.shields.io/badge/-Blockchain-161F2C?style=flat-square)
-
-</td>
-<td width="50%" valign="top">
-
-<img src="./assets/p-vault.svg" width="100%" alt="" />
-
-#### 🛡️ [Quantum-Bitcoin-Vault](https://github.com/agreatopportunity/Quantum-Bitcoin-Vault)
-**Quantum-Safe Wallet Protection for BSV**
-
-Winternitz One-Time Signatures (WOTS) for post-quantum security, designed to protect Bitcoin against future quantum computer attacks.
-
-![JavaScript](https://img.shields.io/badge/-JavaScript-161F2C?style=flat-square&logo=javascript&logoColor=FF7A1A)
-![Cryptography](https://img.shields.io/badge/-Cryptography-161F2C?style=flat-square)
-![BSV](https://img.shields.io/badge/-BSV-161F2C?style=flat-square)
-
-</td>
-</tr>
-</table>
-
-<h3><img src="./assets/h-tech.svg" width="100%" alt="Tech Arsenal" /></h3>
-
-<details>
-<summary><b>🔧 Click to expand full tech stack</b></summary>
-<br>
-
-#### AI / Machine Learning
-![PyTorch](https://img.shields.io/badge/PyTorch-161F2C?style=for-the-badge&logo=pytorch&logoColor=FF7A1A)
-![CUDA](https://img.shields.io/badge/CUDA-161F2C?style=for-the-badge&logo=nvidia&logoColor=FF7A1A)
-![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-161F2C?style=for-the-badge)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-161F2C?style=for-the-badge&logo=tensorflow&logoColor=FF7A1A)
-![Qwen](https://img.shields.io/badge/Qwen-161F2C?style=for-the-badge)
-![Mistral](https://img.shields.io/badge/Mistral-161F2C?style=for-the-badge)
-![DeepSeek](https://img.shields.io/badge/DeepSeek-161F2C?style=for-the-badge)
-![GGUF](https://img.shields.io/badge/GGUF%20Quantized%20Models-161F2C?style=for-the-badge)
-![ChromaDB](https://img.shields.io/badge/ChromaDB%20RAG-161F2C?style=for-the-badge)
-
-#### Voice & Real-Time
-![Speech to Text](https://img.shields.io/badge/ASR-Parakeet%20%7C%20Canary-0E7490?style=for-the-badge&labelColor=161F2C)
-![Text to Speech](https://img.shields.io/badge/TTS-Qwen3%20%7C%20Kokoro-0E7490?style=for-the-badge&labelColor=161F2C)
-![WebRTC](https://img.shields.io/badge/WebRTC-161F2C?style=for-the-badge&logo=webrtc&logoColor=22D3EE)
-![Twilio](https://img.shields.io/badge/Twilio-161F2C?style=for-the-badge)
-
-#### Languages
-![Python](https://img.shields.io/badge/Python-161F2C?style=for-the-badge&logo=python&logoColor=FF7A1A)
-![C++](https://img.shields.io/badge/C++-161F2C?style=for-the-badge&logo=cplusplus&logoColor=FF7A1A)
-![JavaScript](https://img.shields.io/badge/JavaScript-161F2C?style=for-the-badge&logo=javascript&logoColor=FF7A1A)
-![TypeScript](https://img.shields.io/badge/TypeScript-161F2C?style=for-the-badge&logo=typescript&logoColor=FF7A1A)
-![Rust](https://img.shields.io/badge/Rust-161F2C?style=for-the-badge&logo=rust&logoColor=FF7A1A)
-![Go](https://img.shields.io/badge/Go-161F2C?style=for-the-badge&logo=go&logoColor=FF7A1A)
-
-#### Blockchain
-![Bitcoin](https://img.shields.io/badge/Bitcoin-161F2C?style=for-the-badge&logo=bitcoin&logoColor=22D3EE)
-![BSV](https://img.shields.io/badge/BSV-161F2C?style=for-the-badge&logo=bitcoin&logoColor=22D3EE)
-![Ethereum](https://img.shields.io/badge/Ethereum-161F2C?style=for-the-badge&logo=ethereum&logoColor=22D3EE)
-![Web3](https://img.shields.io/badge/Web3.js-161F2C?style=for-the-badge&logo=web3.js&logoColor=22D3EE)
-
-#### Tools & Infrastructure
-![FastAPI](https://img.shields.io/badge/FastAPI-161F2C?style=for-the-badge&logo=fastapi&logoColor=FF7A1A)
-![Next.js](https://img.shields.io/badge/Next.js-161F2C?style=for-the-badge&logo=nextdotjs&logoColor=FF7A1A)
-![SQLite](https://img.shields.io/badge/SQLite-161F2C?style=for-the-badge&logo=sqlite&logoColor=FF7A1A)
-![Docker](https://img.shields.io/badge/Docker-161F2C?style=for-the-badge&logo=docker&logoColor=FF7A1A)
-![Linux](https://img.shields.io/badge/Linux-161F2C?style=for-the-badge&logo=linux&logoColor=FF7A1A)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-161F2C?style=for-the-badge&logo=cloudflare&logoColor=FF7A1A)
-![Git](https://img.shields.io/badge/Git-161F2C?style=for-the-badge&logo=git&logoColor=FF7A1A)
-![VS Code](https://img.shields.io/badge/VS%20Code-161F2C?style=for-the-badge)
-
-</details>
-
-<h3><img src="./assets/h-station.svg" width="100%" alt="Battle Station" /></h3>
+---
 
 <p align="center">
-  <img src="./assets/battle-station.svg" width="100%" alt="AI Server 1: Intel i9-13900K, 64GB RAM, RTX 4060 Ti 16GB and TITAN V 12GB, runs the 35B model across both cards. AI Server 2: Ryzen 7 5800X, TITAN V 12GB and GTX 1080, runs the 9B and 4B models. CPU: Open Mind. Based: Network Effect." />
+  <img src="assets/readme-chapter-01.svg" width="100%" alt="Chapter 01: Start Here" />
 </p>
 
-**Serious AI dev on consumer hardware! 💪**
+## Chapter 01 · Start Here
 
-<h3><img src="./assets/h-analytics.svg" width="100%" alt="GitHub Analytics" /></h3>
+**The front door.** These are the pages that introduce Burton, show the whole body of work at a glance, and give you a way to say hello. Start here if you want the big picture before diving into a single topic.
 
-<p align="center">
-  <img width="49%" src="https://github-readme-stats-eight-theta.vercel.app/api?username=agreatopportunity&show_icons=true&bg_color=0B0F16&title_color=FF7A1A&icon_color=22D3EE&text_color=C9D4E3&ring_color=FF7A1A&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub Stats"/>
-  <img width="49%" src="https://github-readme-streak-stats-nine-delta.vercel.app/?user=agreatopportunity&background=0B0F16&ring=FF7A1A&fire=FF7A1A&currStreakNum=FFFFFF&currStreakLabel=FF7A1A&sideNums=22D3EE&sideLabels=C9D4E3&dates=8291A7&stroke=243042&hide_border=true" alt="GitHub Streak"/>
-</p>
-<p align="center">
-  <img width="40%" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=agreatopportunity&layout=compact&bg_color=0B0F16&title_color=FF7A1A&text_color=C9D4E3&hide_border=true&langs_count=10" alt="Top Languages"/>
-</p>
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=agreatopportunity&bg_color=0B0F16&color=C9D4E3&title_color=FF7A1A&line=FF7A1A&point=22D3EE&area_color=FF7A1A&hide_border=true&area=true&custom_title=Contribution%20Activity" alt="Activity Graph"/>
-</p>
+| Page | Why open it |
+|---|---|
+| 🏠 [**Home**](https://agreatopportunity.github.io/) | The overview: AI that runs on hardware you own, the Forge suite of self-hosted apps, and TRU. |
+| 👋 [**About**](https://agreatopportunity.github.io/about.html) | Who Burton is: a self-taught AI engineer and blockchain developer who builds on consumer hardware. |
+| 🧰 [**Projects**](https://agreatopportunity.github.io/projects.html) | Self-hosted AI apps, language model training, voice agents and the TRU blockchain, all in one place. |
+| 📚 [**Guides**](https://agreatopportunity.github.io/tutorials.html) | The full reading list of guides and write-ups, handy if you like to browse by topic. |
+| ✉️ [**Contact**](https://agreatopportunity.github.io/contact.html) | Want a demo of the Forge apps, a custom build, or have a question about a guide? This is the place. |
 
-<h3><img src="./assets/h-achievements.svg" width="100%" alt="Achievements" /></h3>
+---
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Repos-100+-0E7490?style=for-the-badge&labelColor=161F2C&logo=github&logoColor=22D3EE" alt="100+ repos, public and private" />
-  <img src="https://img.shields.io/badge/Commits-1.6K+-0E7490?style=for-the-badge&labelColor=161F2C&logo=git&logoColor=22D3EE" alt="1.6K+ commits" />
-  <img src="https://img.shields.io/badge/Since-2018-0E7490?style=for-the-badge&labelColor=161F2C&logo=github&logoColor=22D3EE" alt="On GitHub since 2018" />
-  <img src="https://img.shields.io/badge/Grade-A+-0E7490?style=for-the-badge&labelColor=161F2C" alt="Grade A+" />
+  <img src="assets/readme-chapter-02.svg" width="100%" alt="Chapter 02: Learning AI from the Ground Up" />
 </p>
 
-<h3><img src="./assets/h-mission.svg" width="100%" alt="My Mission" /></h3>
+## Chapter 02 · Learning AI from the Ground Up
 
-<table>
-<tr>
-<td>
+**From one straight line to a language model.** A hands-on path through PyTorch that starts small and keeps climbing. Open these if you want to understand what actually happens while a model learns, with code you can run and demos you can play with.
 
-#### 🎯 Goals
-- Make AI accessible on consumer hardware
-- Grow AgentForge into a full swarm factory
-- Build quantum-resistant cryptocurrency
-- Create open-source tools for developers
-- Educate and share knowledge freely
+| Page | Why open it |
+|---|---|
+| 📈 [**Linear Regression by Hand in PyTorch**](https://agreatopportunity.github.io/linear-regression.html) | Mean squared error and gradient descent worked out by hand, then in code, with an interactive demo. |
+| 🔁 [**Master the Training Loop in PyTorch**](https://agreatopportunity.github.io/training-loop.html) | Forward pass, loss, backward pass and update, with runnable code, exercises and a 3D gradient descent demo. |
+| 🏭 [**Training a Language Model from Scratch on a Consumer GPU**](https://agreatopportunity.github.io/train-language-model.html) | How the LLM Factory project prepares data, trains a language model, fine-tunes it for chat and exports it to run locally. |
 
-</td>
-<td>
-
-#### 🌟 Values
-- **KAIZEN** - Continuous improvement
-- **Open Source** - Knowledge should be free
-- **Community** - Build together, grow together
-- **Innovation** - Push the boundaries
-
-</td>
-</tr>
-</table>
+---
 
 <p align="center">
-  <img src="./assets/quote.svg" width="100%" alt="When one teaches, two learn - BuRtRoNiMu$" />
+  <img src="assets/readme-chapter-03.svg" width="100%" alt="Chapter 03: Self-Hosted AI, Inside NEMOTRON" />
 </p>
 
-<h3><img src="./assets/h-connect.svg" width="100%" alt="Let's Connect &amp; Build Together" /></h3>
+## Chapter 03 · Self-Hosted AI: Inside NEMOTRON
+
+**Meet NEMOTRON.** NEMOTRON is Burton's personal, self-hosted AI harness: local language models, speech, vision, memory and its own eval suite. *(It's his own project, separate from NVIDIA's model family of the same name.)* This chapter opens it up and looks at the parts around the model. It's for anyone curious about running a capable AI at home and keeping it understandable.
+
+| Page | Why open it |
+|---|---|
+| 🧠 [**How I Built NEMOTRON, a Self-Hosted AI**](https://agreatopportunity.github.io/nemotron-self-hosted-ai.html) | What every module does, and how to build your own self-hosted AI assistant step by step. |
+| 🏛️ [**The Lyceum: 12 Layers Around My AI Model**](https://agreatopportunity.github.io/nemotron-lyceum-layers.html) | Twelve philosopher-named layers that check everything going into and out of NEMOTRON, and why a model needs them. |
+| 🔭 [**Why I Watch My AI**](https://agreatopportunity.github.io/nemotron-observatory.html) | Neural Trace and the Astronomer's Notebook: one shows what the AI looks up before an answer, the other how it changes over hundreds of them. |
+| 🗂️ [**How My AI Remembers**](https://agreatopportunity.github.io/nemotron-second-brain.html) | Five kinds of memory, one front desk and a night librarian: memory, RAG and a second brain for a self-hosted AI. |
+| ⚡ [**57 Billion Parameters, 3 Billion at a Time**](https://agreatopportunity.github.io/local-ai-2027.html) | Why local AI got fast, with speeds from Burton's own two GPUs, new model ratings and what it costs to run at home. |
+
+---
 
 <p align="center">
-  <a href="https://github.com/agreatopportunity">
-    <img src="https://img.shields.io/badge/GitHub-161F2C?style=for-the-badge&logo=github&logoColor=FF7A1A" alt="GitHub" />
-  </a>
-  <a href="https://tokenizedrealutility.com">
-    <img src="https://img.shields.io/badge/TRU%20Website-161F2C?style=for-the-badge" alt="TRU Website" />
-  </a>
-    <a href="https://agreatopportunity.github.io/">
-    <img src="https://img.shields.io/badge/Burton%20Cummings-161F2C?style=for-the-badge" alt="Burton Cummings website" />
-  </a>
-    <a href="https://medium.com/@agreatopportunity">
-    <img src="https://img.shields.io/badge/Medium-161F2C?style=for-the-badge&logo=medium&logoColor=FF7A1A" alt="Burton Cummings on Medium" />
-  </a>
-  <a href="https://dev.to/burton_cummings">
-    <img src="https://img.shields.io/badge/Dev.to-161F2C?style=for-the-badge&logo=devdotto&logoColor=FF7A1A" alt="Burton Cummings on Dev.to" />
-  </a>
-  <a href="https://huggingface.co/Burtron">
-    <img src="https://img.shields.io/badge/Hugging%20Face-161F2C?style=for-the-badge&logo=huggingface&logoColor=FF7A1A" alt="Burton Cummings on Hugging Face" />
-  </a>  
-  <!-- Put your real address below, then move this block outside the comment
-  <a href="mailto:agreatopportunity@gmail.com">
-    <img src="https://img.shields.io/badge/Email-161F2C?style=for-the-badge&logo=gmail&logoColor=FF7A1A" alt="Email" />
-  </a>
-  -->
+  <img src="assets/readme-chapter-04.svg" width="100%" alt="Chapter 04: Voice, Vision and Avatars" />
+</p>
+
+## Chapter 04 · Voice, Vision and Avatars
+
+**AI you can talk to, interrupt and show things to.** This chapter is about giving local models ears, eyes and a face, all on consumer graphics cards. Open it if voice assistants and talking avatars sound like fun to build.
+
+| Page | Why open it |
+|---|---|
+| 🎧 [**Building a Local Voice Assistant on Two Consumer GPUs**](https://agreatopportunity.github.io/local-voice-assistant.html) | How an RTX 4060 Ti and a TITAN V split the work of listening, thinking and speaking, with streaming speech and voice commands. |
+| 👀 [**Build a Live Voice and Vision AI Assistant**](https://agreatopportunity.github.io/build-live-voice-vision-ai.html) | A private AI you can talk to, interrupt and show things to: models, code, LiveKit, voices and faces, with a free starter kit. |
+| 📞 [**Build an AI That Makes and Answers Your Phone Calls**](https://agreatopportunity.github.io/ai-phone-assistant-callforge.html) | How the CallForge phone assistant works, how to install it and connect a real number, and how each answer is checked, with a free starter kit. |
+| 📹 [**Build Your Own AI Security Cameras, With No Monthly Bill**](https://agreatopportunity.github.io/self-hosted-ai-security-cameras.html) | A self-hosted camera system that records around the clock, notices people and vehicles, and keeps the video in your own building, with a free starter kit. |
+| 🎭 [**How to Build Local AI Avatars with ComfyUI and MuseTalk**](https://agreatopportunity.github.io/comfyui-musetalk-ai-avatars.html) | One portrait, twelve performances, any script: talking AI avatars on one home graphics card, with the full workflow and code. |
+| 🖥️ [**BuRtRoNiMuS A.i Interface Preview**](https://agreatopportunity.github.io/burtronimus-ai.html) | A look at the interface of BuRtRoNiMuS A.i, an AI assistant and creative studio. |
+
+---
+
+<p align="center">
+  <img src="assets/readme-chapter-05.svg" width="100%" alt="Chapter 05: Agents and Automation" />
+</p>
+
+## Chapter 05 · Agents and Automation
+
+**Put AI to work, carefully.** Agents and automations can take on real jobs, and these guides explain how they work under the hood and how to keep a person in charge. Great for builders who want practical steps instead of hype.
+
+| Page | Why open it |
+|---|---|
+| 🤖 [**AI Agents Guide 2027**](https://agreatopportunity.github.io/agents-guide.html) | The loop inside every agent framework, which framework to pick, starter code, and how to deploy safely. |
+| 🔄 [**n8n AI Automation Guide 2027**](https://agreatopportunity.github.io/n8n-ai-automation.html) | Self-host n8n with Docker or npm, connect cloud or local AI models, and build workflows that keep a person in control. |
+| 🖥️ [**Run All Your AI Servers From One Control Station**](https://agreatopportunity.github.io/ai-control-station-forgecore.html) | Why a central hub beats separate setups, how to install and monitor one, and what every tab in ForgeCore does, with a free starter kit. |
+
+---
+
+<p align="center">
+  <img src="assets/readme-chapter-06.svg" width="100%" alt="Chapter 06: TRU Blockchain" />
+</p>
+
+## Chapter 06 · TRU Blockchain
+
+**A blockchain written from scratch in C++.** TRU is an independent proof-of-work chain with a UTXO ledger, smart contracts, native tokens and AI oracle support. It launched fair: no premine, no presale, no token sale. This chapter is the guided tour, with screenshots, demos you can try, and videos to watch along.
+
+| Page | Why open it |
+|---|---|
+| 🔗 [**Inside TRU Blockchain: Toolbox, Tokens and Smart Contracts**](https://agreatopportunity.github.io/tru-blockchain.html) | Explorer screenshots, local demos, wallet tutorials, opcode references, data feeds and read-only CLI examples. Try editing a block and watch the later hashes change. |
+| ▶️ [**TRU on YouTube**](https://www.youtube.com/@Burton_Cummings) | Watch the walkthroughs on Burton's channel. |
+| 💻 [**TRU Core source code**](https://github.com/TokenizedRealUtility/TRU-Core) | The C++ code behind the chain. |
+| 🌐 [**TRU network site**](https://tokenizedrealutility.com) | The explorer and network home for TRU. |
+
+---
+
+<p align="center">
+  <img src="assets/readme-chapter-07.svg" width="100%" alt="Chapter 07: Mindset and Leadership" />
+</p>
+
+## Chapter 07 · Mindset and Leadership
+
+**The human side of building.** Not every page here is about code. This one is about the habits that keep long projects moving: toughness, focus, and helping other people succeed.
+
+| Page | Why open it |
+|---|---|
+| 🌟 [**The Excellence Mindset**](https://agreatopportunity.github.io/leadership.html) | Five stories on mental toughness, servant leadership, focus and operational excellence, each with practical steps. |
+
+---
+
+## Follow along
+
+New write-ups and videos show up here too:
+
+- ▶️ **YouTube:** [youtube.com/@Burton_Cummings](https://www.youtube.com/@Burton_Cummings)
+- ✍️ **Hashnode:** [live-voice-vision-ai-share.hashnode.dev](https://live-voice-vision-ai-share.hashnode.dev/)
+- 📬 **Substack:** [burtronimus.substack.com](https://burtronimus.substack.com/)
+- 💼 **LinkedIn:** [linkedin.com/in/burton-cummings-b54710143](https://www.linkedin.com/in/burton-cummings-b54710143)
+- 🤗 **Hugging Face:** [huggingface.co/Burtron](https://huggingface.co/Burtron)
+- 👩‍💻 **Dev.to:** [dev.to/burton_cummings](https://dev.to/burton_cummings)
+
+<p align="center">
+  <img src="assets/readme-footer.svg" width="100%" alt="When one teaches, two learn" />
 </p>
 
 <p align="center">
-  <b>💬 Open to collaborations on Self-Hosted AI, Agents, Voice, Blockchain, and Quantum-Safe Cryptography!</b>
-</p>
-
-<h3><img src="./assets/h-snake.svg" width="100%" alt="Watch My Contributions Get Eaten" /></h3>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/agreatopportunity/agreatopportunity/output/github-contribution-grid-snake-dark.svg" alt="Snake animation" />
-</p>
-
-<!-- Footer -->
-<p align="center">
-  <img src="./assets/footer.svg" width="100%" alt="" />
-</p>
-
-<p align="center">
-  <b>⭐ If you find my work interesting, consider starring some repos!</b>
-  <br><br>
-  <img src="https://img.shields.io/badge/Made%20with-❤️%20and%20☕-C2410C?style=flat-square&labelColor=161F2C" alt="Made with love and coffee" />
+  <b>Thanks for reading. Pick a chapter and enjoy the tour! ⭐</b>
 </p>
