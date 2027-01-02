@@ -61,6 +61,7 @@ Every page of the site lives here as a single HTML file, with its styles, pictur
 | 📈 [**Linear Regression by Hand in PyTorch**](https://agreatopportunity.github.io/linear-regression.html) | Mean squared error and gradient descent worked out by hand, then in code, with an interactive demo. |
 | 🔁 [**Master the Training Loop in PyTorch**](https://agreatopportunity.github.io/training-loop.html) | Forward pass, loss, backward pass and update, with runnable code, exercises and a 3D gradient descent demo. |
 | 🏭 [**Training a Language Model from Scratch on a Consumer GPU**](https://agreatopportunity.github.io/train-language-model.html) | How the LLM Factory project prepares data, trains a language model, fine-tunes it for chat and exports it to run locally. |
+| 🧠 [**Train Your Own 240M Language Model, From Random Numbers to Chat**](https://agreatopportunity.github.io/train-240m-language-model.html) | Watch a small model learn Shakespeare, then follow the 240M training recipe from data preparation through chat tuning and export. |
 
 ---
 
