@@ -24,7 +24,7 @@ Every page of the site lives here as a single HTML file, with its styles, pictur
 | 🧠 | [Chapter 02 · Learning AI from the Ground Up](#chapter-02--learning-ai-from-the-ground-up) | Linear regression, the training loop, and a language model from scratch |
 | 🏠 | [Chapter 03 · Self-Hosted AI: Inside NEMOTRON](#chapter-03--self-hosted-ai-inside-nemotron) | A personal AI harness, its memory, its guardrails, and how it is watched |
 | 🎙️ | [Chapter 04 · Voice, Vision and Avatars](#chapter-04--voice-vision-and-avatars) | Assistants you can talk to and show things to, a phone assistant, security cameras, and talking faces |
-| 🐝 | [Chapter 05 · Agents and Automation](#chapter-05--agents-and-automation) | How AI agents work, workflows that keep a person in control, and one control station for your AI servers |
+| 🐝 | [Chapter 05 · Agents and Automation](#chapter-05--agents-and-automation) | How AI agents work, a hive of agents that checks its own work, workflows that keep a person in control, and one control station for your AI servers |
 | 🔗 | [Chapter 06 · TRU Blockchain](#chapter-06--tru-blockchain) | A blockchain written from scratch in C++, opened up piece by piece |
 | 🌟 | [Chapter 07 · Mindset and Leadership](#chapter-07--mindset-and-leadership) | Stories on toughness, focus and leading by serving |
 
@@ -112,6 +112,7 @@ Every page of the site lives here as a single HTML file, with its styles, pictur
 | Page | Why open it |
 |---|---|
 | 🤖 [**AI Agents Guide 2027**](https://agreatopportunity.github.io/agents-guide.html) | The loop inside every agent framework, which framework to pick, starter code, and how to deploy safely. |
+| 🐝 [**Build a Swarm of AI Agents That Checks Its Own Work**](https://agreatopportunity.github.io/ai-agent-swarm-agentforge.html) | How AgentForge, a hive of AI agents, plans, hands off and checks work, including what broke, what fixed it, and a free kit. |
 | 🔄 [**n8n AI Automation Guide 2027**](https://agreatopportunity.github.io/n8n-ai-automation.html) | Self-host n8n with Docker or npm, connect cloud or local AI models, and build workflows that keep a person in control. |
 | 🖥️ [**Run All Your AI Servers From One Control Station**](https://agreatopportunity.github.io/ai-control-station-forgecore.html) | Why a central hub beats separate setups, how to install and monitor one, and what every tab in ForgeCore does, with a free starter kit. |
 
